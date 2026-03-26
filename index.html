@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Suporte – Agendas PN</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a2e;
+      --paper: #f7f4ef;
+      --accent: #c8553d;
+      --soft: #e8e2d9;
+      --muted: #7a7468;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 3rem 2rem 2rem;
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--ink);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-icon svg {
+      width: 28px;
+      height: 28px;
+      fill: var(--paper);
+    }
+
+    .app-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-left: calc(52px + 1rem);
+    }
+
+    /* ── Divider ── */
+    .divider {
+      max-width: 720px;
+      margin: 0 auto 0;
+      padding: 0 2rem;
+    }
+    .divider hr {
+      border: none;
+      border-top: 1.5px solid var(--soft);
+    }
+
+    /* ── Main ── */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    /* ── Section ── */
+    section {
+      animation: fadeUp 0.6s ease both;
+    }
+    section:nth-child(1) { animation-delay: 0.1s; }
+    section:nth-child(2) { animation-delay: 0.2s; }
+    section:nth-child(3) { animation-delay: 0.3s; }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      color: #3d3b38;
+      font-size: 0.95rem;
+    }
+
+    /* ── FAQ ── */
+    .faq {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1.5px solid var(--soft);
+    }
+
+    details {
+      border-bottom: 1.5px solid var(--soft);
+      padding: 1.1rem 0;
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+      font-size: 0.95rem;
+      gap: 1rem;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .summary-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+      font-size: 1rem;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    details[open] .summary-icon {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .faq-answer {
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding-right: 2rem;
+    }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 18px;
+      padding: 2rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-card .section-label {
+      color: #c8a98a;
+    }
+
+    .contact-card h2 {
+      color: var(--paper);
+      font-size: 1.35rem;
+    }
+
+    .contact-card p {
+      color: #b0aca5;
+      font-size: 0.9rem;
+    }
+
+    .email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 0.25rem;
+      transition: opacity 0.2s, transform 0.15s;
+      width: fit-content;
+    }
+
+    .email-btn:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* ── Animation ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-row">
+      <div class="logo-icon">
+        <!-- calendar icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3V2h-2v2H9V2H8zm-3 6h14v11H5V8zm2 2v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2zM7 14v2h2v-2H7zm4 0v2h2v-2h-2z"/>
+        </svg>
+      </div>
+      <span class="app-name">Agendas PN</span>
+    </div>
+    <p class="tagline">Central de Suporte</p>
+  </header>
+
+  <div class="divider"><hr/></div>
+
+  <main>
+
+    <!-- Intro -->
+    <section>
+      <p class="section-label">Bem-vindo</p>
+      <h2>Como podemos ajudar?</h2>
+      <p>Aqui você encontra respostas para as dúvidas mais comuns sobre o Agendas PN. Se não encontrar o que precisa, entre em contato diretamente pelo email abaixo.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <p class="section-label">Perguntas frequentes</p>
+      <div class="faq">
+
+        <details>
+          <summary>
+            Como faço para criar um novo agendamento?
+            <span class="summary-icon">+</span>
+          </summary>
+          <p class="faq-answer">Abra o app, toque no botão "+" na tela principal e preencha as informações do agendamento. Confirme tocando em "Salvar".</p>
+        </details>
+
+        <details>
+          <summary>
+            Posso usar o app em mais de um dispositivo?
+            <span class="summary-icon">+</span>
+          </summary>
+          <p class="faq-answer">Sim. Basta fazer login com a mesma conta Apple ID ou conta do app em todos os dispositivos para sincronizar seus dados.</p>
+        </details>
+
+        <details>
+          <summary>
+            Como excluo ou edito um agendamento?
+            <span class="summary-icon">+</span>
+          </summary>
+          <p class="faq-answer">Toque sobre o agendamento na lista para abrir os detalhes. Em seguida, utilize os botões de editar (lápis) ou excluir (lixeira) no canto superior direito.</p>
+        </details>
+
+        <details>
+          <summary>
+            Encontrei um bug. O que faço?
+            <span class="summary-icon">+</span>
+          </summary>
+          <p class="faq-answer">Envie um email descrevendo o problema, o modelo do seu dispositivo e a versão do iOS. Vamos analisar e resolver o mais rápido possível.</p>
+        </details>
+
+        <details>
+          <summary>
+            Como solicito a exclusão dos meus dados?
+            <span class="summary-icon">+</span>
+          </summary>
+          <p class="faq-answer">Entre em contato pelo email de suporte com o assunto "Exclusão de dados". Processaremos a solicitação em até 7 dias úteis.</p>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section>
+      <div class="contact-card">
+        <p class="section-label">Contato</p>
+        <h2>Ainda com dúvidas?</h2>
+        <p>Envie um email e responderemos o mais breve possível, geralmente em até 2 dias úteis.</p>
+        <a class="email-btn" href="mailto:luizmartinelli26@gmail.com">
+          ✉ luizmartinelli26@gmail.com
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Agendas PN · Todos os direitos reservados
+  </footer>
+
+  <script>
+    // Toggle + / − icon on details open/close
+    document.querySelectorAll('details').forEach(d => {
+      d.addEventListener('toggle', () => {
+        d.querySelector('.summary-icon').textContent = d.open ? '−' : '+';
+      });
+    });
+  </script>
+
+</body>
+</html>
